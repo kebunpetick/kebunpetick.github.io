@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebun PETICK — Investasi Kebun Produktif</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .hero-bg { background: linear-gradient(135deg, #1a3d0f 0%, #2d6820 50%, #ff8c00 100%); position: relative; overflow: hidden; }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(255,140,0,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(45,104,32,0.1) 0%, transparent 50%);
+      animation: pulse-bg 8s ease-in-out infinite;
+    }
+    @keyframes pulse-bg {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .card-modern { background: white; border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); transition: all .4s cubic-bezier(0.175,0.885,0.32,1.275); border: 1px solid rgba(45,104,32,0.1); }
+    .card-modern:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 20px 60px rgba(45,104,32,0.15); }
+
+    .stat-badge { background: linear-gradient(135deg, #2d6820 0%, #3d8527 100%); border-radius: 16px; padding: 24px; color: white; position: relative; overflow: hidden; }
+    .stat-badge::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: rotate-gradient 10s linear infinite;
+    }
+    @keyframes rotate-gradient { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .feature-icon {
+      width: 80px; height: 80px; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #ff8c00 0%, #ffaa33 100%);
+      box-shadow: 0 8px 24px rgba(255,140,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    .feature-icon:hover { transform: rotate(5deg) scale(1.1); }
+
+    .timeline-item { position: relative; padding-left: 40px; margin-bottom: 30px; }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: 0; top: 0;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #ff8c00; border: 4px solid white; box-shadow: 0 0 0 4px #ff8c00;
+    }
+    .timeline-item::after {
+      content: '';
+      position: absolute; left: 9px; top: 20px;
+      width: 2px; height: calc(100% + 10px);
+      background: linear-gradient(to bottom, #ff8c00, #2d6820);
+    }
+    .timeline-item:last-child::after { display: none; }
+
+    .photo-masonry { column-count: 4; column-gap: 16px; }
+    @media (max-width: 1024px) { .photo-masonry { column-count: 3; } }
+    @media (max-width: 768px) { .photo-masonry { column-count: 2; } }
+    .photo-masonry-item { break-inside: avoid; margin-bottom: 16px; border-radius: 16px; overflow: hidden; position: relative; cursor: pointer; transition: transform 0.3s ease; }
+    .photo-masonry-item:hover { transform: scale(1.05); z-index: 10; }
+
+    .badge-premium { background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%); color: white; padding: 8px 20px; border-radius: 50px; font-weight: 700; font-size: .9rem; display: inline-block; box-shadow: 0 4px 15px rgba(255,140,0,0.4); animation: bounce-subtle 2s ease-in-out infinite; }
+    @keyframes bounce-subtle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    .cta-floating { position: fixed; bottom: 30px; right: 30px; z-index: 9999; animation: float-cta 3s ease-in-out infinite; }
+    @keyframes float-cta { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.05); } }
+
+    .cta-button {
+      background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
+      color: white; padding: 18px 40px; border-radius: 50px;
+      font-weight: 700; font-size: 1.1rem;
+      box-shadow: 0 8px 30px rgba(255,140,0,0.5);
+      transition: all .3s ease; border: none; cursor: pointer;
+    }
+    .cta-button:hover { box-shadow: 0 12px 40px rgba(255,140,0,0.7); transform: translateY(-3px); }
+
+    .section-title { position: relative; display: inline-block; padding-bottom: 15px; }
+    .section-title::after {
+      content: ''; position: absolute; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 100px; height: 4px;
+      background: linear-gradient(to right, #2d6820, #ff8c00);
+      border-radius: 2px;
+    }
+
+    .plant-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 12px; }
+    .plant-card { background: white; padding: 16px; border-radius: 16px; text-align: center; border: 2px solid #f0f0f0; transition: all .3s ease; }
+    .plant-card:hover { border-color: #2d6820; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(45,104,32,0.15); }
+
+    .parallax-section { position: relative; background-attachment: fixed; background-position: center; background-repeat: no-repeat; background-size: cover; }
+    .overlay-gradient { background: linear-gradient(135deg, rgba(45,104,32,0.95) 0%, rgba(255,140,0,0.85) 100%); }
+
+    .number-counter { font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, #2d6820 0%, #ff8c00 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  </style>
+</head>
+
+<body class="relative">
+
+  <!-- Sticky Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-lg">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="text-4xl">🌿</div>
+        <div>
+          <h1 class="text-2xl font-bold" style="color: #2d6820;">KEBUN PETICK</h1>
+          <p class="text-sm text-gray-600">Investasi Kebun Produktif</p>
+        </div>
+      </div>
+      <button id="cta-header" class="cta-button">💬 Hubungi Kami</button>
+    </div>
+  </header>
+
+  <main class="mt-16">
+    <!-- Hero Section -->
+    <section class="hero-bg text-white pt-32 pb-20 relative">
+      <div class="max-w-7xl mx-auto px-6 relative z-10 lg:flex lg:items-center lg:justify-between">
+        <div class="lg:w-1/2 space-y-8">
+          <div class="badge-premium">⭐ Premium Investment Opportunity</div>
+          <h1 class="text-6xl lg:text-7xl font-black leading-tight">TANAH KEBUN<br>'PETICK'</h1>
+          <p class="text-2xl font-light leading-relaxed opacity-95">Buah dan sayur dari kebun sendiri, rasa dan puasnya jelas jauh berbeda.</p>
+          <div class="flex flex-wrap gap-4">
+            <button id="cta-hero" class="cta-button text-lg">💬 Hubungi Kami</button>
+            <button onclick="scrollToGaleri()" class="px-8 py-4 text-lg font-semibold rounded-full border-3 border-white bg-white/10 backdrop-blur-sm hover:bg-white hover:text-green-800 transition-all">
+              📸 Lihat Galeri
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-6 pt-8 text-center">
+            <div><div class="text-4xl font-black">1,525</div><div class="text-sm opacity-80">m² Luas</div></div>
+            <div><div class="text-4xl font-black">43</div><div class="text-sm opacity-80">Pohon Buah</div></div>
+            <div><div class="text-4xl font-black">4</div><div class="text-sm opacity-80">Menit ke GT</div></div>
+          </div>
+        </div>
+        <div class="lg:w-1/2 mt-10 lg:mt-0 flex justify-center">
+          <!-- Gambar hero dari assets -->
+          <img src="assets/img-hero.jpg" alt="Kebun PETICK" class="rounded-2xl shadow-xl" />
+        </div>
+      </div>
+
+      <div class="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 100L60 93.3C120 86.7 240 73.3 360 66.7C480 60 600 60 720 66.7C840 73.3 960 86.7 1080 86.7C1200 86.7 1320 73.3 1380 66.7L1440 60V100H1380C1320 100 1200 100 1080 100C960 100 840 100 720 100C600 100 480 100 360 100C240 100 120 100 60 100H0Z" fill="white"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Statistik Section -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8">
+        <div class="card-modern text-center p-8">
+          <div class="number-counter">1,525</div>
+          <div class="text-gray-600 font-semibold mt-2">m² Total Luas</div>
+          <div class="text-sm text-gray-500 mt-1">SHM + AJB</div>
+        </div>
+        <div class="card-modern text-center p-8">
+          <div class="number-counter">43</div>
+          <div class="text-gray-600 font-semibold mt-2">Pohon Buah</div>
+          <div class="text-sm text-gray-500 mt-1">Sudah Produktif</div>
+        </div>
+        <div class="card-modern text-center p-8">
+          <div class="number-counter">12</div>
+          <div class="text-gray-600 font-semibold mt-2">Fasilitas</div>
+          <div class="text-sm text-gray-500 mt-1">Lengkap & Modern</div>
+        </div>
+        <div class="card-modern text-center p-8">
+          <div class="number-counter">7</div>
+          <div class="text-gray-600 font-semibold mt-2">Prospek Bisnis</div>
+          <div class="text-sm text-gray-500 mt-1">Peluang Usaha</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" class="py-20 bg-gradient-to-b from-gray-50 to-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="section-title text-5xl font-black mb-4" style="color: #2d6820;">📸 Galeri Property</h2>
+          <p class="text-xl text-gray-600 mt-6">Dokumentasi kondisi kebun dan fasilitas.</p>
+        </div>
+        <div class="photo-masonry" id="photo-gallery"></div>
+      </div>
+    </section>
+
+    <!-- Tanaman Produktif -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="section-title text-5xl font-black mb-4" style="color: #2d6820;">🌳 Tanaman Produktif</h2>
+          <p class="text-xl text-gray-600 mt-6">Jenis tanaman buah dan sayur di kebun</p>
+        </div>
+
+        <div class="mb-16">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="feature-icon">🌳</div>
+            <div>
+              <h3 class="text-3xl font-bold" style="color: #2d6820;">Tanaman Tahunan</h3>
+              <p class="text-gray-600 text-lg">43 pohon buah besar yang sudah produktif</p>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="card-modern p-6 text-center">
+              <div class="text-5xl mb-4">🥭</div>
+              <h4 class="text-2xl font-bold mb-2" style="color: #2d6820;">Durian</h4>
+              <div class="text-4xl font-black" style="color: #ff8c00;">12</div>
+              <p class="text-gray-600">pohon produktif</p>
+            </div>
+            <div class="card-modern p-6 text-center">
+              <div class="text-5xl mb-4">🥑</div>
+              <h4 class="text-2xl font-bold mb-2" style="color: #2d6820;">Alpukat</h4>
+              <div class="text-4xl font-black" style="color: #ff8c00;">8</div>
+              <p class="text-gray-600">pohon produktif</p>
+            </div>
+            <div class="card-modern p-6 text-center">
+              <div class="text-5xl mb-4">🍈</div>
+              <h4 class="text-2xl font-bold mb-2" style="color: #2d6820;">Markisa</h4>
+              <div class="text-4xl font-black" style="color: #ff8c00;">6</div>
+              <p class="text-gray-600">pohon produktif</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-4 mb-8">
+            <div class="feature-icon">🥬</div>
+            <div>
+              <h3 class="text-3xl font-bold" style="color: #ff8c00;">Tanaman Semusim</h3>
+              <p class="text-gray-600 text-lg">Sayuran & buah yang panen berkala</p>
+            </div>
+          </div>
+          <div class="plant-grid">
+            <div class="plant-card"><div class="text-3xl mb-2">🍉</div><div class="font-semibold text-gray-700">Semangka</div></div>
+            <div class="plant-card"><div class="text-3xl mb-2">🍈</div><div class="font-semibold text-gray-700">Melon</div></div>
+            <div class="plant-card"><div class="text-3xl mb-2">🥒</div><div class="font-semibold text-gray-700">Pare</div></div>
+            <div class="plant-card"><div class="text-3xl mb-2">🥬</div><div class="font-semibold text-gray-700">Sawi Pokcoy</div></div>
+            <div class="plant-card"><div class="text-3xl mb-2">🥬</div><div class="font-semibold text-gray-700">Sawi Caisim</div></div>
+            <div class="plant-card"><div class="text-3xl mb-2">🥬</div><div class="font-semibold text-gray-700">Sawi Putih</div></div>
+            <div class="plant-card"><div class="text-3xl mb-2">🍆</div><div class="font-semibold text-gray-700">Terong</div></div>
+            <div class="plant-card"><div class="text-3xl mb-2">🌶️</div><div class="font-semibold text-gray-700">Cabai</div></div>
+            <div class="plant-card"><div class="text-3xl mb-2">🫘</div><div class="font-semibold text-gray-700">Kacang Panjang</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fasilitas Section -->
+    <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="section-title text-5xl font-black mb-4" style="color: #2d6820;">✨ Fasilitas Premium</h2>
+          <p class="text-xl text-gray-600 mt-6">12 fasilitas lengkap dan siap pakai</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Contoh fasilitas, bisa ditambah sesuai Canva -->
+          <div class="card-modern p-8 text-center">
+            <div class="feature-icon mb-4">🏠</div>
+            <h3 class="text-xl font-bold mb-3" style="color: #2d6820;">Pondok Rumah</h3>
+            <p class="text-gray-600">40 m², tempat istirahat</p>
+          </div>
+          <div class="card-modern p-8 text-center">
+            <div class="feature-icon mb-4">🚿</div>
+            <h3 class="text-xl font-bold mb-3" style="color: #2d6820;">Toilet & Shower</h3>
+            <p class="text-gray-600">Toilet terpisah, shower tersedia</p>
+          </div>
+          <div class="card-modern p-8 text-center">
+            <div class="feature-icon mb-4">🌱</div>
+            <h3 class="text-xl font-bold mb-3" style="color: #2d6820;">Gudang Bibit</h3>
+            <p class="text-gray-600">Tempat persemaian bibit</p>
+          </div>
+          <!-- Tambahkan card fasilitas lain sesuai kebutuhan -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Prospek Bisnis -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="section-title text-5xl font-black mb-4" style="color: #2d6820;">💼 7 Prospek Bisnis</h2>
+          <p class="text-xl text-gray-600 mt-6">Peluang usaha dari kebun PETICK</p>
+        </div>
+        <div class="space-y-8">
+          <div class="timeline-item">
+            <div class="card-modern p-8">
+              <div class="flex items-start gap-6">
+                <div class="text-5xl">🛒</div>
+                <div class="flex-1">
+                  <h3 class="text-2xl font-bold mb-3" style="color: #2d6820;">1. Jual Buah & Sayur</h3>
+                  <p class="text-gray-600 text-lg">Menjual hasil panen langsung ke konsumen lokal.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="card-modern p-8">
+              <div class="flex items-start gap-6">
+                <div class="text-5xl">🧺</div>
+                <div class="flex-1">
+                  <h3 class="text-2xl font-bold mb-3" style="color: #ff8c00;">2. Wisata Petik Sendiri</h3>
+                  <p class="text-gray-600 text-lg">Pengalaman agro “petik buah & sayur” langsung.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="card-modern p-8">
+              <div class="flex items-start gap-6">
+                <div class="text-5xl">☕</div>
+                <div class="flex-1">
+                  <h3 class="text-2xl font-bold mb-3" style="color: #2d6820;">3. Café Farm-to-Table</h3>
+                  <p class="text-gray-600 text-lg">Menu dari hasil kebun segar: jus, salad, dan lainnya.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="card-modern p-8">
+              <div class="flex items-start gap-6">
+                <div class="text-5xl">🚌</div>
+                <div class="flex-1">
+                  <h3 class="text-2xl font-bold mb-3" style="color: #ff8c00;">4. Objek Study Tour</h3>
+                  <p class="text-gray-600 text-lg">Rombongan sekolah atau wisatawan agro.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="card-modern p-8">
+              <div class="flex items-start gap-6">
+                <div class="text-5xl">🌾</div>
+                <div class="flex-1">
+                  <h3 class="text-2xl font-bold mb-3" style="color: #2d6820;">5. Showcase Brand Benih</h3>
+                  <p class="text-gray-600 text-lg">Kebun percontohan untuk brand benih terkenal.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="card-modern p-8">
+              <div class="flex items-start gap-6">
+                <div class="text-5xl">🌿</div>
+                <div class="flex-1">
+                  <h3 class="text-2xl font-bold mb-3" style="color: #ff8c00;">6. Pembibitan & Penjualan Online</h3>
+                  <p class="text-gray-600 text-lg">Bibit tanaman dijual secara digital.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="card-modern p-8 border-4" style="border-color: #ff8c00;">
+              <div class="flex items-start gap-6">
+                <div class="text-5xl">🍯</div>
+                <div class="flex-1">
+                  <h3 class="text-2xl font-bold mb-3" style="color: #2d6820;">7. Produksi Olahan</h3>
+                  <p class="text-gray-600 text-lg">Syrup markisa, kripik pare & olahan lain.</p>
+                  <div class="inline-block px-6 py-3 rounded-full bg-orange-500 text-white font-bold mt-4">
+                    ⭐ Bisnis Menjanjikan
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Akhir -->
+    <section class="py-20 parallax-section" style="background-image: linear-gradient(135deg, #1a3d0f 0%, #2d6820 100%);">
+      <div class="overlay-gradient py-20">
+        <div class="max-w-5xl mx-auto px-6 text-center text-white">
+          <div class="badge-premium mb-8">🔥 Penawaran Terbatas</div>
+          <h2 class="text-5xl lg:text-6xl font-black mb-6">Siap Memiliki Kebun Produktif Ini?</h2>
+          <p class="text-2xl mb-8 opacity-95">Investasi cerdas untuk masa depan cerah dan menguntungkan</p>
+          <div class="bg-white/10 backdrop-blur-md rounded-3xl p-10 mb-10 max-w-2xl mx-auto">
+            <div class="text-6xl mb-4">📞</div>
+            <h3 class="text-3xl font-bold mb-4">Hubungi Kami Sekarang</h3>
+            <p class="text-2xl font-semibold mb-2">Benny Prasetyo</p>
+            <p class="text-lg opacity-90 mb-8">Mau info lengkap? Saya siap bantu.</p>
+            <button id="cta-final" class="cta-button text-xl">💬 Chat WhatsApp Sekarang</button>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6"><div class="text-4xl mb-2">✓</div><div class="font-semibold">Sertifikat Lengkap</div></div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6"><div class="text-4xl mb-2">✓</div><div class="font-semibold">Siap Produktif</div></div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6"><div class="text-4xl mb-2">✓</div><div class="font-semibold">Lokasi Strategis</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating CTA -->
+  <div class="cta-floating">
+    <button id="sticky-wa" class="cta-button shadow-2xl">💬 Hubungi</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8 mb-8">
+      <div><div class="flex items-center gap-3 mb-4"><div class="text-4xl">🌿</div><h3 class="text-2xl font-bold">KEBUN PETICK</h3></div><p>Investasi kebun produktif dengan prospek bisnis menjanjikan di Malang</p></div>
+      <div><h4 class="text-lg font-bold mb-4">Lokasi</h4><p>Jl. Satrya 200, BaleArjosari<br>Kec. Blimbing, Malang 65126</p></div>
+      <div><h4 class="text-lg font-bold mb-4">Kontak</h4><button id="cta-footer" class="px-6 py-3 rounded-full font-semibold" style="background: #ff8c00; color: white;">💬 WhatsApp</button></div>
+    </div>
+    <div class="border-t border-gray-800 pt-8 text-center text-gray-400"><p>© 2025 Kebun PETICK. All rights reserved.</p></div>
+  </footer>
+
+  <!-- JS: Galeri dan CTA WhatsApp -->
+  <script>
+    const photos = [
+      { title: "Gerbang Utama", icon: "🚪", file: "galeri1.jpg", color: "#2d6820", height: 300 },
+      { title: "Pondok Rumah 40m²", icon: "🏠", file: "galeri2.jpg", color: "#3d8527", height: 250 },
+      { title: "Gazebo & Teras", icon: "🏛️", file: "galeri3.jpg", color: "#ff8c00", height: 350 },
+      // Tambahkan sesuai jumlah galeri aslinya
+    ];
+
+    function generatePhotoGallery() {
+      const gallery = document.getElementById("photo-gallery");
+      photos.forEach((photo, i) => {
+        const item = document.createElement("div");
+        item.className = "photo-masonry-item";
+        item.style.height = photo.height + "px";
+        item.style.background = `linear-gradient(135deg, ${photo.color} 0%, ${photo.color}dd 100%)`;
+        item.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center text-white p-6 relative">
+            <div class="text-6xl mb-4">${photo.icon}</div>
+            <p class="font-bold text-lg text-center">${photo.title}</p>
+          </div>
+        `;
+        gallery.appendChild(item);
+      });
+    }
+
+    function scrollToGaleri() {
+      document.getElementById("galeri").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openWhatsApp() {
+      const phone = "628123456789"; // ganti
+      const msg = encodeURIComponent("Halo, saya tertarik dengan Tanah Kebun PETICK. Mohon info lengkap 😊");
+      window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
+    }
+
+    document.getElementById("cta-header").addEventListener("click", openWhatsApp);
+    document.getElementById("cta-hero").addEventListener("click", openWhatsApp);
+    document.getElementById("cta-final").addEventListener("click", openWhatsApp);
+    document.getElementById("sticky-wa").addEventListener("click", openWhatsApp);
+    document.getElementById("cta-footer").addEventListener("click", openWhatsApp);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      generatePhotoGallery();
+    });
+  </script>
+
+</body>
+</html>
